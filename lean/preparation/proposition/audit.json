@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "常数项 Cat₀=1，一次项 Cat₁=1。前者给出 f₂ 的首项 x，并参与奇偶各列的最低次数计算。",
+      "clause": "catalan-series",
+      "conclusion": "barryA080100Catalan 实现第 6 节的 c(x)，可在两个列因子中代入 x²。",
+      "definitions": "Mathlib 的 catalanSeries 以 Catalan 数为逐次系数，map 将这些自然数系数映入整数。",
+      "dependencies": "目标依赖 Mathlib 的 PowerSeries.catalanSeries 与 Nat.castRingHom。固定上游依赖中的 catalanUnit 展开后使用同一个定义。",
+      "hypotheses": "印刷三元组使用卡特兰生成函数。整数系数化保留所有系数，也与冻结题面所用的形式幂级数环一致。",
+      "nonvacuity": "该级数有非零常数项，代入和乘以 X 给出的因子仍有确定的非零首项。",
+      "quantifiers": "卡特兰级数的求和从 j=0 开始，每个自然数次数的系数都由卡特兰数确定。",
+      "scope_and_credit": "Paul Barry 第 6 节 S6.p2.4 定义 c(x) 的含义。Trureturing 固定声明以同一整数卡特兰级数定义生成函数阵。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "g 的常数项为 1，一次系数为 0，二次系数为 4。取模二后 g 的像为常数级数 1。",
+      "clause": "prefactor",
+      "conclusion": "每列在取 xⁿ 系数之前乘以 g。该定义保留取模前的整数系数，例如第 0 列的二次系数为 4。",
+      "definitions": "invOfUnit 对 1−4X² 使用常数项单位 1，得到整数形式幂级数中的倒数 1/(1−4x²)。",
+      "dependencies": "目标使用 Mathlib 的 invOfUnit。上游 denominator 和 g 展开后相同，g_inverse 明确验证分母乘积为 1。",
+      "hypotheses": "分母常数项为 1，足以在整数形式幂级数环中求逆，无需给 x 指定实数取值或收敛区间。",
+      "nonvacuity": "第 0 列的两个指数都是 0，整列生成函数就是 g，因此第 0 行的第 0 项实际等于 1。",
+      "quantifiers": "g 是定义一次并供每一自然数列 k 使用的公共前因子，也适用于第 0 列。",
+      "scope_and_credit": "分母来自 Barry 第 6 节 S6.Ex113 的首个分量，固定上游第一结论使用该分量定义 printedRow。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k=0、1 时 k/2=0。k=2 时 k/2=1 且 k%2=0，所以第 2 列最低次数恰为 2。",
+      "clause": "pair-column-factor",
+      "conclusion": "每跨过一个列对，列生成函数多一个 x f₂ 因子。第 2 列的非平凡因子就是 x²C(x²)。",
+      "definitions": "PowerSeries.expand 2 将 xʲ 变为 x²ʲ，外乘 X 得出 f₂=xC(x²)，进而 X*f₂=x²C(x²)。",
+      "dependencies": "Mathlib 的 PowerSeries.expand 实现代入 x²。上游 E、Cℤ 和 f₂ 展开后与这里相同。",
+      "hypotheses": "展开参数 2 非零，Lean 中的 by decide 处理这个封闭条件。x f₂ 只含偶次幂，符合 Barry 第 2 节的定义。",
+      "nonvacuity": "x f₂ 的二次项系数为 Cat₀=1，即使逐项模二，该列对因子的最低项仍然存在。",
+      "quantifiers": "f₂ 是固定级数。任意 k=2q+r 中的完整列对数 q 决定 X*f₂ 的次数。",
+      "scope_and_credit": "Barry 第 6 节 S6.Ex113 给出 f₂，第 2 节 S2.Ex12 给出列因子 x f₂ 和它的指数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "列 0 和列 2 不乘额外的 f₁。列 1 乘一次 f₁，并从 g f₁ 取得对角项 s₁,₁=1。",
+      "clause": "odd-column-factor",
+      "conclusion": "对于偶数列，f₁ 的零次幂为 1。对于奇数列，额外的 f₁ 在基本次数 2q 上增加一次。",
+      "definitions": "Lean 中 X*(1+f₂) 展开为 X*(1+X*C(X²))，对应三元组的第二个分量 f₁。",
+      "dependencies": "此定义复用同一个 barryA080100F₂。固定上游 f₁ 也写作 X*(1+f₂)。",
+      "hypotheses": "f₂ 没有常数项，所以 1+f₂ 的常数项为 1，f₁ 由此具有第 2 节要求的一次首项。",
+      "nonvacuity": "f₁ 的一次和二次系数均为 1。奇数列的这个因子会实质影响逐项取模后的行和。",
+      "quantifiers": "对所有列 k，余数 k%2 只取 0 或 1，因此 f₁ 在每个奇数列恰好乘一次。",
+      "scope_and_credit": "Barry 第 6 节 S6.Ex113 指定 f₁，第 2 节 S2.Ex12 指定 k mod 2 为它的指数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "在 k=n 时对角系数为 1。在 k>n 时系数为 0。在 n=k=0 时取 g 的常数项 1。",
+      "clause": "entry-and-column",
+      "conclusion": "偶列 2q 的级数是 g·(X*f₂)^q。奇列 2q+1 再乘一个 f₁，符合 S2.Ex12 的两列约定。",
+      "definitions": "coeff n 对整数列级数 g·f₁^(k%2)·(X*f₂)^(k/2) 取 xⁿ 系数，k/2 是自然数整除。",
+      "dependencies": "该定义依赖三个已固定的整数幂级数及 PowerSeries.coeff。上游 column 和 printedEntry 合并展开后给出同式。",
+      "hypotheses": "f₁ 与 X*f₂ 的最低次数为 1 和 2，故 k=2q+r 时列级数最低次数为 k，验证了有效区间。",
+      "nonvacuity": "n=2 时三列的整数系数依次为 4、1、1。两个指数和外乘 X 均参与这个可核对的例子。",
+      "quantifiers": "Lean 的 entry 对自然数 n 和 k 均有定义，取行和时再用 0≤k≤n 选择题面指定的列。",
+      "scope_and_credit": "Barry 第 2 节 S2.Ex12 是取系数约定。第 6 节 S6.Ex113 给出代入的三个具体分量。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "第 0 行保留列 0。第 2 行的三个余数组成 (0,1,1)，在自然数中的和为 2。",
+      "clause": "finite-residue-sum",
+      "conclusion": "Finset 求和发生在每项取余及转换之后，结果为该行奇数元素的总数，行和可大于 1。",
+      "definitions": "每个整数矩阵元先对正整数 2 取最小非负余数，得到 0 或 1，再用 toNat 转到自然数。",
+      "dependencies": "该处依赖 Finset.range、整数取余和 Int.toNat。上游 printedRow 使用相同的范围和括号位置。",
+      "hypotheses": "模数固定为 2，余数非负，因此 toNat 保留每个余数。三角形外的系数为零，可用有限区间求和。",
+      "nonvacuity": "第 2 行给出 2，能区分逐项取模后求和与对行整数总和取模得到 0 的两种运算。",
+      "quantifiers": "对任意自然数 n，Finset.range (n+1) 枚举 k=0 到 n，共 n+1 项，包含第 n 列。",
+      "scope_and_credit": "第 6 节 S6.p2.4 先取阵的模二像再取行和。固定 result 的第一结论恰好使用这一定义。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Mathlib 的 digits_zero 给出 Nat.digits 2 0=[]，OEIS 的起始下标为 0 且首项为 1。",
+      "clause": "a080100-right-hand-side",
+      "conclusion": "Lean 用定义式 2^(Nat.digits 2 n).count 0 表示 A080100，等价地把自然数行和直接等同于数列项。",
+      "definitions": "Nat.digits 2 n 以低位在前列出二进制数位。正数的最高位为 1，count 0 与书写方向无关。",
+      "dependencies": "右端依赖 Mathlib 的 Nat.digits 与 List.count。OEIS 条目的定义、零起算下标和首项共同确认数列识别。",
+      "hypotheses": "正数使用无前导零的二进制展开。n=0 时用空数位表，对应题面单列的 z(0)=0。",
+      "nonvacuity": "n=1 时二进制 1 给出 1，n=2 时二进制 10 给出 2。右端随行号变化，具有可核验的数值。",
+      "quantifiers": "wishpool_target_prop 对每个自然数 n 给出等式，覆盖任意正行号及第 0 行。",
+      "scope_and_credit": "Barry 在 S6.Ex114 写出二进制零位公式。OEIS A080100 给出定义及下标，固定上游第一结论使用同一个 Lean 表达式。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Finset.range 1={0}，Nat.digits 2 0=[]，这两个边界规则同时决定第 0 行。",
+      "clause": "row-zero",
+      "conclusion": "第 0 行左端是 1 的模二余数 1，右端是 2⁰=1，等式两端均为自然数 1。",
+      "definitions": "两个列因子均取零次幂，故 s₀,₀=[x⁰]g=1。Mathlib 用空表表示零的数位。",
+      "dependencies": "行零依赖 g 的常数项、自然数范围和 digits_zero。固定上游的 S_zero、z_zero 和 result 也显式覆盖初值。",
+      "hypotheses": "初值与 OEIS 首项以及论文展示的初始矩阵一致。行和的有限区间无需额外的正行号假设。",
+      "nonvacuity": "第 0 行的和来自一个实际矩阵元，右端也具体等于 1，初值可单独核查。",
+      "quantifiers": "左端和右端同时取 n=0，这是全称量词中的合法实例，左端只有 k=0 一项。",
+      "scope_and_credit": "OEIS A080100 的首项为 1。固定上游第一结论对任意自然数 n 成立，因而包括这一行。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "99dc8c4b0728d0d9bf32fe79642244bc4509eeb232aaccb647a08a0259ddfe4f",
+  "repository": "lean4human/L4H-20261213-141320-B6B0-SprugnoliArrayEntryParityRowSumsEqualA080100",
+  "reviewer_operation": "site-review-XtsYzplYv39Bk05JboqslncdVTbJOTAZBnJQ1p25DlA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "从第 6 节 S6.Ex113 的三个分量和 S6.p2.4 的卡特兰定义出发，用第 2 节 S2.Ex12 确定每列唯一的形式级数。完整列对贡献 x f₂ 的幂，奇列再乘 f₁，列最低次数决定从 0 到 n 的求和区间。S6.p2.4 规定先取模再求行和，S6.Ex114 给出正行号上的二进制零位公式。OEIS A080100 的下标和首项固定零行，Lean 的空数位表和单项行和给出同一初值。固定上游 result 的第一结论在展开 printedRow、printedEntry、column、g、f₁、f₂ 和 catalanUnit 后，与目标逐项相同。以上覆盖冻结题面的函数、取系数、范围、求和顺序、数列和初值。",
+  "source_digest": "312b7406572334488cfb693fed59e0b44dc7a73827e01edf76eae017ecd06aa0",
+  "target_id": "proposition"
+}
