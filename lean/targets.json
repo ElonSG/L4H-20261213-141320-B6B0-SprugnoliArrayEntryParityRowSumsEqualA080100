@@ -9,5 +9,33 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-141320-B6B0-SprugnoliArrayEntryParityRowSumsEqualA080100",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "8d3d8532d01ef216209c2964f2c31cf3ae0df489c3f4c53f7dd5e94471086d13",
+      "source": {
+        "revision": "d0bdc9339437b60834e89c3574b1a6b113a973d8",
+        "path": "README.md",
+        "sha256": "312b7406572334488cfb693fed59e0b44dc7a73827e01edf76eae017ecd06aa0",
+        "authors": [
+          "Paul Barry"
+        ],
+        "locator": "arXiv:2612.09989v1, Section 6, printed p. 12, paragraph S6.p2.4 and the following equation. Use the coefficient convention in Section 2, printed p. 3, equation at S2.Ex12.",
+        "prior_credit": "Trureturing’s fixed Lean declaration D5.S1.Recurrence.Algebraic.BarryA080100.result proves the published triple’s identity in its first conclusion, including row zero. The project’s PR 43838 credits independent Codex CLI implementations and a separate Codex CLI seat for the canonical Lean source. Individual proof authors are unconfirmed. Paul Barry’s earlier Rueppel paper records the same sequence as the parity row sums of a related Riordan triangle. OEIS A080100 credits Benoit Cloitre and Paul Barry for earlier binomial parity sums."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $C(x)=\\sum_{j\\ge 0}\\operatorname{Cat}_j x^j$ be the generating function of the Catalan numbers. Consider the Sprugnoli array specified by the triple\n\n$$g(x)=\\frac{1}{1-4x^2},\\qquad f_1(x)=x(1+xC(x^2)),\\qquad f_2(x)=xC(x^2).$$\n\nBy the column convention in Section 2, its entry in row $n$ and column $k$ is\n\n$$s_{n,k}=[x^n]\\,g(x)f_1(x)^{k\\bmod 2}(xf_2(x))^{\\lfloor k/2\\rfloor},\\qquad 0\\le k\\le n.$$\n\nLet $a_n$ be the $n$th term of OEIS A080100, with $a_0=1$. For $n>0$, let $z(n)$ count zeros in the binary expansion of $n$ without leading zeros, and set $z(0)=0$.\n\nBarry's conjecture is that for every $n\\ge 0$, replacing each entry of row $n$ by its least nonnegative remainder modulo two gives the following sum in the natural numbers.\n\n$$\\sum_{k=0}^{n}\\bigl(s_{n,k}\\bmod 2\\bigr)=a_n=2^{z(n)}.$$",
+          "title": "Barry’s A080100 Conjecture on the Row Sums of a Sprugnoli Array Modulo Two",
+          "value": "The identity connects coefficients of an integral array built from the Catalan series with the zero count in binary row indices. The formal statement specifies the column convention, the order of reduction and summation, and the initial term."
+        },
+        "zh": {
+          "statement": "设 $C(x)=\\sum_{j\\ge 0}\\operatorname{Cat}_j x^j$ 为卡特兰数的生成函数。考虑由下列三元组给出的 Sprugnoli 阵。\n\n$$g(x)=\\frac{1}{1-4x^2},\\qquad f_1(x)=x(1+xC(x^2)),\\qquad f_2(x)=xC(x^2).$$\n\n按第 2 节的列生成函数约定，第 $n$ 行第 $k$ 列的元素为\n\n$$s_{n,k}=[x^n]\\,g(x)f_1(x)^{k\\bmod 2}(xf_2(x))^{\\lfloor k/2\\rfloor},\\qquad 0\\le k\\le n.$$\n\n记 $a_n$ 为 OEIS A080100 的第 $n$ 项，其中 $a_0=1$。当 $n>0$ 时，记 $z(n)$ 为 $n$ 的无前导零二进制表示中数字 0 的个数，并约定 $z(0)=0$。\n\nBarry 猜想，对每个 $n\\ge 0$，将第 $n$ 行各项换成模二的最小非负余数后，在自然数中求和，得到\n\n$$\\sum_{k=0}^{n}\\bigl(s_{n,k}\\bmod 2\\bigr)=a_n=2^{z(n)}.$$",
+          "title": "Barry 关于 Sprugnoli 阵逐项模二后行和等于 A080100 的猜想",
+          "value": "这个恒等式把卡特兰级数生成的整数阵与二进制行号中的零位数联系起来。形式化命题明确了列系数约定、逐项取余后求和的顺序以及第零项。"
+        }
+      }
+    }
+  }
 }
